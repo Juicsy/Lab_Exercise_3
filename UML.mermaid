@@ -1,0 +1,53 @@
+classDiagram
+    class Form1 {
+        -BillingEngine _billingEngine
+        +Form1()
+        -GetRates(BillingEngine)
+        -btnProcessBilling_Click(object, EventArgs)
+        -DisplayResults(BillingResult)
+        -btnClear_Click(object, EventArgs)
+        -btnPreset1_Click(object, EventArgs)
+        -btnPreset2_Click(object, EventArgs)
+        -btnPreset3_Click(object, EventArgs)
+    }
+
+    class BillingEngine {
+        -const TAX_RATE = 0.12
+        -const BASE_SERVICE_CHARGE = 150.00
+        -const ELEC_RATE = 14.48
+        -const WATER_RATE = 21.67
+        -const HIGH_USAGE_THRESHOLD = 300
+        +TaxRate: double
+        +BaseServiceCharge: double
+        +ElectricityRate: double
+        +WaterRate: double
+        +HighUsageThreshold: double
+        +ParseMeterReadings(string): double[]
+        +GetTotalConsumption(double[]): double
+        -CalculateUtilityCharge(double, string): double
+        -DetermineUsageTier(double): string
+        +ProcessBilling(string, string, string): BillingResult
+    }
+
+    class BillingResult {
+        +AccountName: string
+        +WaterReadings: double[]
+        +ElectricityReadings: double[]
+        +WaterConsumption: double
+        +ElectricityConsumption: double
+        +WaterCharge: double
+        +ElectricityCharge: double
+        +BaseServiceCharge: double
+        +Subtotal: double
+        +TaxAmount: double
+        +FinalTotal: double
+        +UsageTier: string
+    }
+
+    class Form {
+        <<abstract>>
+    }
+
+    Form1 --|> Form
+    Form1 --> BillingEngine : uses
+    BillingEngine --> BillingResult : returns
