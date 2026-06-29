@@ -20,6 +20,7 @@ This lab exercise implements a **Smart Utility Billing System** that processes m
 ## Architecture
 
 ### **BillingEngine.cs**
+
 - `ParseMeterReadings()` - Parses comma-separated meter readings
 - `GetTotalConsumption()` - Sums consumption values
 - `CalculateUtilityCharge()` - Computes charges based on rates
@@ -27,6 +28,7 @@ This lab exercise implements a **Smart Utility Billing System** that processes m
 - `ProcessBilling()` - Orchestrates full billing calculation
 
 ### **Form1.cs**
+
 - Input fields for account name and meter readings
 - Display of billing rates and results
 - Event handlers for processing, clearing, and preset data
@@ -35,13 +37,15 @@ This lab exercise implements a **Smart Utility Billing System** that processes m
 ## Billing Configuration
 
 **Default Configurations**
+
 - Base Service Charge   = ₱150.00
 - Water Rate            = ₱21.67/m³
 - Electricity Rate      = ₱14.48/kWh
 - Tax Rate              = 12% of Subtotal
 - High Usage Threshold  = 300 of combined units
 
-**Calculation:**
+**Calculations:**
+
 Water Charge:       18 × ₱21.67 = ₱390.06 
 Electricity Charge: 160 × ₱14.48 = ₱2,316.80 
 Base Charge:        ₱150.00 
@@ -55,15 +59,18 @@ Usage Tier:         High Usage (178 > 300? No → Standard)
 ## How to Use
 
 ### Input Format
+
 1. **Account Name**: Enter customer name
 2. **Water Meter Readings**: Comma-separated values (e.g., `5.2, 8.4, 4.4`)
 3. **Electricity Readings**: Comma-separated values (e.g., `50.5, 65.0, 44.5`)
 
 ### Processing
+
 - Click **"Process Billing"** button to calculate charges
 - Spacing variations are automatically handled: `4.2 , 5.5,  6.1` ✓
 
 ### Quick Test
+
 - Use **Preset 1**, **Preset 2**, or **Preset 3** buttons to auto-populate sample data
 - Click **"Clear"** to reset all fields
 
@@ -93,7 +100,6 @@ The output displays:
     Use ternary for simple binary choices; use if-else for multi-way logic.
 
 ## Credits
-===============================
+
 - Created By: Jude Carlo Sy
 - CPE 121(12669)
-===============================
