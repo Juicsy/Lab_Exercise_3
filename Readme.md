@@ -45,10 +45,10 @@ This lab exercise implements a **Smart Utility Billing System** that processes m
 Water Charge:       18 × ₱21.67 = ₱390.06 
 Electricity Charge: 160 × ₱14.48 = ₱2,316.80 
 Base Charge:        ₱150.00 
-───────────────────────────────── 
+===
 Subtotal:           ₱2,856.86 
 Tax (12%):          ₱342.82 
-───────────────────────────────── 
+===
 TOTAL DUE:          ₱3,199.68 
 Usage Tier:         High Usage (178 > 300? No → Standard)
 
